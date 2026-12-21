@@ -156,6 +156,12 @@ ensure_bucket() {
   fi
 }
 
+select_workspace() {
+  [[ -z "${TF_WORKSPACE:-}" ]] && return
+  env -u TF_WORKSPACE terraform workspace select "$TF_WORKSPACE" 2>/dev/null \
+    || env -u TF_WORKSPACE terraform workspace new "$TF_WORKSPACE"
+}
+
 ensure_backend() {
   local tf_state=".terraform/terraform.tfstate"
   [[ ! -f "$tf_state" ]] && return
@@ -167,6 +173,7 @@ ensure_backend() {
 
   if [[ "$current_bucket" == "$BUCKET" && "$current_region" == "$AWS_REGION" && "$current_key" == "$KEY" ]]; then
     log "backend: '$BUCKET' already configured."
+    select_workspace
     exit 0
   fi
   return
@@ -599,10 +606,7 @@ init_backend() {
     -backend-config="encrypt=true" \
     $lock_config
 
-  if [[ -n "${TF_WORKSPACE:-}" ]]; then
-    env -u TF_WORKSPACE terraform workspace select "$TF_WORKSPACE" 2>/dev/null \
-      || env -u TF_WORKSPACE terraform workspace new "$TF_WORKSPACE"
-  fi
+  select_workspace
 
   log "terraform: backend initialized."
 }

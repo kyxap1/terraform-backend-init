@@ -142,6 +142,9 @@ ok  "workspace: state path of the second one" s3 head-object --bucket shared-sta
 rm -r .terraform; export TF_WORKSPACE=dev
 ok  "workspace: back to the first one" "$src/init.sh"
 is  "workspace: the first state is not touched" "$(worker)" "$before"
+export TF_WORKSPACE=qa
+ok  "workspace: init a new one over a configured backend" "$src/init.sh"
+is  "workspace: the new one is selected" "$(env -u TF_WORKSPACE terraform workspace show)" qa
 unset TF_WORKSPACE
 rm -r .terraform
 bad "workspace: the default one is rejected" "has no directory" "$src/init.sh"
