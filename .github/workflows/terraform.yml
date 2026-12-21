@@ -21,6 +21,10 @@ on:
         description: Environment of release tags.
         type: string
         default: prod
+      workspaces:
+        description: Run in the Terraform workspace named after the environment.
+        type: boolean
+        default: false
     secrets:
       GH_APP_ID:
         description: GitHub App of the github provider.
@@ -87,6 +91,7 @@ jobs:
       id-token: write
     env:
       TARGET_ENV: ${{ needs.init.outputs.target-env }}
+      TF_WORKSPACE: ${{ inputs.workspaces && needs.init.outputs.target-env || '' }}
       TF_IN_AUTOMATION: true
       TF_INPUT: false
       # Provider versions change only in a commit of .terraform.lock.hcl

@@ -171,7 +171,7 @@ See [modules/bootstrap/README.md](modules/bootstrap/README.md) for full input re
 
 ## Reusable workflow
 
-[.github/workflows/terraform.yml](.github/workflows/terraform.yml) runs pre-commit, then `init.sh`, `validate`, `plan` and `apply`. Pull requests only plan. [examples/deploy.yml](examples/deploy.yml) calls it.
+[.github/workflows/terraform.yml](.github/workflows/terraform.yml) runs pre-commit, then `init.sh`, `validate`, `plan` and `apply`. Pull requests only plan. [examples/terraform.yml](examples/terraform.yml) calls it.
 
 | Event | Environment |
 | --- | --- |
@@ -186,12 +186,9 @@ The caller provides:
 
 - `paths` filters on `push` and `pull_request`, so that other changes do not deploy. GitHub ignores them for tags, the workflow compares releases itself.
 - `.terraform-version` in `working-directory`, the Terraform version of the run.
+- `workspaces: true` when the backend keeps one state per workspace (`workspace_key_prefix`): the run uses the workspace named after the environment.
 - `.pre-commit-config.yaml`, run in the `pre-commit-terraform` image.
 - A GitHub environment per target with the variables `AWS_ROLE_ARN` and `AWS_REGION`. Limit `prod` to the tags `v*` and trust the role only for `repo:OWNER/REPO:environment:prod`, then only a release can assume it.
-
-## License
-
-MIT
 
 ## Tests
 
