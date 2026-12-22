@@ -21,7 +21,7 @@ module "ci" {
 }
 ```
 
-The account must already have the GitHub OIDC provider, the module only reads it. The `github` provider takes its token from `GITHUB_TOKEN`. The caller pins the provider versions, the module accepts `aws` 5.57 to 6.x and `github` 6.13 or later 6.x.
+The account must already have the GitHub OIDC provider, the module only reads it. The `github` provider takes its token from `GITHUB_TOKEN`, which `manage_github = false` does not need. The caller pins the provider versions, the module accepts `aws` 5.57 to 6.x and `github` 6.13 or later 6.x.
 
 ## Inputs
 
@@ -30,6 +30,7 @@ The account must already have the GitHub OIDC provider, the module only reads it
 | `repository` | GitHub repository as owner/name | - |
 | `environment` | GitHub environment of the workflows | - |
 | `deploy_tags` | Tag pattern the environment deploys from, any branch or tag when null | `null` |
+| `manage_github` | Create the GitHub environment and its variables, false when they are made by hand | `true` |
 | `github_iam_restricted` | Enable dangerous action restrictions | `true` |
 
 ## Outputs

@@ -130,6 +130,8 @@ data "aws_iam_policy_document" "github" {
 
 #### GITHUB
 resource "github_repository_environment" "main" {
+  count = var.manage_github ? 1 : 0
+
   repository  = local.repository_name
   environment = var.environment
 
@@ -142,22 +144,27 @@ resource "github_repository_environment" "main" {
   }
 }
 
+moved {
+  from = github_repository_environment.main
+  to   = github_repository_environment.main[0]
+}
+
 resource "github_repository_environment_deployment_policy" "tags" {
-  count = var.deploy_tags == null ? 0 : 1
+  count = var.manage_github && var.deploy_tags != null ? 1 : 0
 
   repository  = local.repository_name
-  environment = github_repository_environment.main.environment
+  environment = github_repository_environment.main[0].environment
   tag_pattern = var.deploy_tags
 }
 
 resource "github_actions_environment_variable" "main" {
-  for_each = {
+  for_each = var.manage_github ? {
     AWS_ROLE_ARN = aws_iam_role.github.arn
     AWS_REGION   = data.aws_region.current.id
-  }
+  } : {}
 
   repository    = local.repository_name
-  environment   = github_repository_environment.main.environment
+  environment   = github_repository_environment.main[0].environment
   variable_name = each.key
   value         = each.value
 }

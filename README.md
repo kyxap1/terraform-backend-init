@@ -151,7 +151,7 @@ The `modules/bootstrap/` directory contains a Terraform module for GitHub Action
 - IAM role with configurable guardrails against dangerous actions, assumed only by the workflows of one GitHub environment
 - The GitHub environment with the variables of the [reusable workflow](#reusable-workflow), optionally limited to tags
 
-The account must already have the GitHub OIDC provider. The `github` provider needs a token that can manage the repository environments in `GITHUB_TOKEN`.
+The account must already have the GitHub OIDC provider. The `github` provider needs a token that can manage the repository environments in `GITHUB_TOKEN`. Without such a token, set `manage_github = false` and create the environment, its tag policy and the `AWS_ROLE_ARN` and `AWS_REGION` variables by hand; the token must then be unset, as the provider still rejects an invalid one.
 
 ### Usage
 

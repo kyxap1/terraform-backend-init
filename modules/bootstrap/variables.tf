@@ -19,6 +19,12 @@ variable "deploy_tags" {
   default     = null
 }
 
+variable "manage_github" {
+  description = "Creates the GitHub environment and its variables with the github provider. Set to false when they are made by hand, as without a GitHub token."
+  type        = bool
+  default     = true
+}
+
 variable "github_iam_restricted" {
   description = "Enables the IAM Deny policy for dangerous actions on the CI/CD role. Set to false to temporarily bypass restrictions."
   type        = bool
